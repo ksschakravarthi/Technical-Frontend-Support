@@ -1,0 +1,318 @@
+ body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        .expandable-box {
+            width: 90%;
+            max-width: 600px;
+            background-color: #ffffff;
+            border: 6px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.5s ease-in-out, border-color 0.3s ease; 
+        }
+        .expandable-box.small {
+            max-width: 400px;
+        }
+
+        .expandable-box.medium {
+            max-width: 600px;
+        }
+
+        .expandable-box.large {
+            max-width: 800px;
+        }
+
+        .expandable-box h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .box-content {
+            max-height: 0;
+            padding: 0 15px;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .expandable-box.expanded .box-content {
+            max-height: 500px;
+            padding: 15px;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+
+        .color-select, .size-select {
+            flex: 1;
+            padding: 8px;
+            border: 6px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-color: #f9f9f9;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            cursor: pointer;
+        }
+
+        .color-select:focus, .size-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+
+/* 
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        } */
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+
+        h2.title {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 24px;
+        }
+
+        .bundle-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .bundle-option.selected {
+            border-color: #008000;
+            box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.2);
+        }
+
+        .bundle-info {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .radio-container {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-container input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .custom-radio {
+            height: 20px;
+            width: 20px;
+            background-color: #eee;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s;
+            border: 1px solid #ccc;
+        }
+
+        .bundle-option.selected .custom-radio {
+            background-color: #008000;
+        }
+
+        .custom-radio:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            background: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .bundle-option.selected .custom-radio:after {
+            opacity: 1;
+        }
+
+        .bundle-text {
+            flex-grow: 1;
+        }
+
+        .bundle-text .price {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .bundle-text .price .strikethrough {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .bundle-info .discount {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #008000;
+        }
+
+        .most-popular {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e0e0e0;
+            color: #333;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .pair-options-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            padding: 0 16px;
+        }
+
+        .bundle-option.selected .pair-options-container {
+            max-height: 300px;
+            padding: 16px;
+        }
+
+        .options-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .pair-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .pair-row .label {
+            width: 30px;
+            font-weight: 500;
+        }
+
+        .pair-row select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            cursor: pointer;
+        }
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            font-size: 1rem;
+        }
+
+        .order-summary .total-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #008000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background-color 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #006400;
+        }
+
+        .powered-by {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 16px;
+        }
+
+        /* Add this to your <style> block */
+
+        .color-picker[data-color="black"] {
+            border-color: #000;
+            /* Black border */
+        }
+
+        .color-picker[data-color="white"] {
+            border-color: #fff;
+            /* White border */
+        }
+
+        /* Optional: Add a transition for a smoother effect */
+        .color-picker {
+            transition: border-color 0.3s ease-in-out;
+        }

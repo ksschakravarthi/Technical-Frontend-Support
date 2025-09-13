@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Frontend Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/TechnicalFrontendSupport.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 class="title">Bundle & Save</h2>
+
+        <div class="bundle-option" data-price="195" data-discount="50">
+            <label class="bundle-info">
+                <div class="radio-container">
+                    <input type="radio" name="bundle" value="1" checked>
+                    <span class="custom-radio"></span>
+                </div>
+                <div class="bundle-text">
+                    <div class="price">1 Pair <br>DKK 195.00</div>
+                </div>
+                <div class="discount">50% OFF</div>
+            </label>
+            <div class="pair-row">
+                <span class="label">#1</span>
+                <select class="size-select" id="size-1">
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                </select>
+                <select class="color-select color-picker" id="color-1">
+                    <option>Colour</option>
+                    <option value="black">Black</option>
+                    <option value="white">White</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="bundle-option" data-price="345" data-discount="40">
+            <span class="most-popular">Most Popular</span>
+            <label class="bundle-info">
+                <div class="radio-container">
+                    <input type="radio" name="bundle" value="2">
+                    <span class="custom-radio"></span>
+                </div>
+                <div class="bundle-text">
+                    <div class="price">2 Pair <br>DKK 345.00 <span class="strikethrough">DKK 195.00</span></div>
+                </div>
+                <div class="discount">40% OFF</div>
+            </label>
+            <div class="pair-options-container">
+                <div class="options-header">
+                    <span>Size</span><span>Colour</span>
+                </div>
+                <div class="pair-row">
+                    <span class="label">#1</span>
+                    <select class="size-select">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select class="color-select">
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+                <div class="pair-row">
+                    <span class="label">#2</span>
+                    <select class="size-select">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select class="color-select">
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="bundle-option selected" data-price="528" data-discount="60">
+            <label class="bundle-info">
+                <div class="radio-container">
+                    <input type="radio" name="bundle" value="3" checked>
+                    <span class="custom-radio"></span>
+                </div>
+                <div class="bundle-text">
+                    <div class="price">3 Pair <br>DKK 528.00</div>
+                </div>
+                <div class="discount">60% OFF</div>
+            </label>
+            <div class="pair-options-container">
+                <div class="options-header">
+                    <span>Size</span><span>Colour</span>
+                </div>
+                <div class="pair-row">
+                    <span class="label">#1</span>
+                    <select class="size-select" id="size-1">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select class="color-select color-picker" id="color-1">
+                        <option>Colour</option>
+                        <option value="black">Black</option>
+                        <option value="white">White</option>
+                    </select>
+                </div>
+                <div class="pair-row">
+                    <span class="label">#2</span>
+                    <select class="size-select">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select class="color-select">
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+                <div class="pair-row">
+                    <span class="label">#3</span>
+                    <select class="size-select">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select class="color-select">
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <span>Free 2 Day Shipping</span>
+            <span>Total : DKK <span id="total-price">528.00</span></span>
+        </div>
+
+        <button class="add-to-cart-btn">+ Add to Cart</button>
+        <div class="powered-by">© Powered by Pumper</div>
+    </div>
+    <div class="expandable-box" id="top-box">
+        <h3>Top Box</h3>
+        <div class="box-content">
+            <h4>Colors</h4>
+            <div class="option-group">
+                <select class="color-select">
+                    <option value="#ff6347" selected>Orange</option>
+                    <option value="#4682b4">Blue</option>
+                    <option value="#32cd32">Green</option>
+                </select>
+            </div>
+            <h4>Sizes</h4>
+            <div class="option-group">
+                <select class="size-select">
+                    <option value="small" selected>Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="expandable-box" id="middle-box">
+        <h3>Middle Box</h3>
+        <div class="box-content">
+            <h4>Colors</h4>
+            <div class="option-group">
+                <select class="color-select">
+                    <option value="#ffd700" selected>Yellow</option>
+                    <option value="#8a2be2">Purple</option>
+                    <option value="#20b2aa">Teal</option>
+                </select>
+            </div>
+            <h4>Sizes</h4>
+            <div class="option-group">
+                <select class="size-select">
+                    <option value="small" selected>Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="expandable-box" id="bottom-box">
+        <h3>Bottom Box</h3>
+        <div class="box-content">
+            <h4>Colors</h4>
+            <div class="option-group">
+                <select class="color-select">
+                    <option value="#ff4500" selected>Red-Orange</option>
+                    <option value="#1e90ff">Royal Blue</option>
+                    <option value="#adff2f">Lime Green</option>
+                </select>
+            </div>
+            <h4>Sizes</h4>
+            <div class="option-group">
+                <select class="size-select">
+                    <option value="small" selected>Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="/TechnicalFrontendSupport.js"></script>
+</body>
+
+</html>
